@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block contenido %}
+  <form method="post" class="panel angosto">
+    {% csrf_token %}
+    <h2>Iniciar sesión</h2>
+    {{ form.as_p }}
+    <input type="hidden" name="next" value="{{ next }}">
+    <button>Entrar</button>
+    <p style="margin-top:16px">¿No tienes cuenta? <a href="{% url 'signup' %}">Regístrate</a></p>
+  </form>
+{% endblock %}

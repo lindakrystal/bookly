@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bookly | Reserva tu hora</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --verde:#123c3a; --fondo:#f1f5f4; --tinta:#17211f; --bronce:#e0a84f; --linea:#cfdcd9; }
+    * { box-sizing:border-box; margin:0; }
+    body { font:16px/1.5 Figtree, sans-serif; background:var(--fondo); color:var(--tinta); }
+    h1, h2, .marca, .dia { font-family:"Bricolage Grotesque", sans-serif; line-height:1.1; }
+    header { background:var(--verde); color:#fff; padding:20px max(20px, calc((100% - 960px)/2)); display:flex; justify-content:space-between; align-items:center; }
+    .marca { font-size:1.6rem; font-weight:800; }
+    main { max-width:1000px; margin:auto; padding:40px 20px; }
+    h1 { font-size:clamp(2rem, 6vw, 3.2rem); margin-bottom:28px; }
+    h2 { font-size:1.4rem; margin-bottom:16px; }
+    .columnas { display:grid; grid-template-columns:repeat(auto-fit, minmax(280px, 1fr)); gap:40px; align-items:start; }
+    .panel { background:#fff; border:1px solid var(--linea); border-radius:16px; padding:28px; }
+    .angosto { max-width:400px; margin:auto; }
+    label { display:block; font-weight:600; margin-bottom:6px; }
+    input, select { width:100%; font:inherit; padding:12px; border:1px solid var(--linea); border-radius:8px; margin-bottom:18px; background:#fff; color:var(--tinta); }
+    button { font:600 1rem Figtree, sans-serif; background:var(--bronce); color:var(--tinta); border:0; border-radius:8px; padding:13px 20px; cursor:pointer; }
+    .panel button { width:100%; }
+    header button { background:none; color:#fff; border:1px solid #ffffff66; padding:8px 14px; }
+    :focus-visible { outline:3px solid var(--bronce); outline-offset:2px; }
+    .errorlist { list-style:none; padding:10px 14px; margin-bottom:14px; background:#fdecea; color:#8c1d18; border-radius:8px; }
+    .citas { list-style:none; padding:0; }
+    .cita { display:flex; gap:18px; align-items:center; background:#fff; border:1px solid var(--linea); border-radius:12px; margin-bottom:12px; overflow:hidden; }
+    .fecha { background:var(--verde); color:#fff; text-align:center; padding:14px 0; width:84px; flex:none; }
+    .dia { display:block; font-size:2rem; font-weight:800; }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="marca">Bookly</span>
+    {% if user.is_authenticated %}
+      <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button>Cerrar sesión</button>
+      </form>
+    {% endif %}
+  </header>
+  <main>{% block contenido %}{% endblock %}</main>
+</body>
+</html>
